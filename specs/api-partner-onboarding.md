@@ -49,7 +49,7 @@ We have no measurement of onboarding duration, no count of how many partners aba
 contact and production, and no record of which step generates the most support contacts. Any
 target below is a proposal to be validated in the pilot.
 
-<!-- TODO: José — instrument the current email flow for 60 days before build: first-contact date,
+<!-- TODO: José, instrument the current email flow for 60 days before build: first-contact date,
      sandbox issued date, first successful call, production request, approval, first production
      call. Even a manual spreadsheet gives a baseline worth more than a target. -->
 
@@ -129,7 +129,7 @@ stateDiagram-v2
 
 ## 4. User stories and acceptance criteria
 
-### US-1 — Register the organisation and the use case
+### US-1: Register the organisation and the use case
 
 As a partner developer, I want to register my company and describe what we will build, so that I
 can start without waiting for a call.
@@ -152,7 +152,7 @@ can start without waiting for a call.
 - **AC-1.6** Given a registration is abandoned after submission, then it remains recoverable and
   the same email can resume it for 30 days *(proposed*) without creating a duplicate.
 
-### US-2 — Get sandbox access and scoped credentials
+### US-2: Get sandbox access and scoped credentials
 
 As a partner developer, I want a sandbox tenant and credentials I control, so that I can build
 without waiting for an engineer.
@@ -174,7 +174,7 @@ without waiting for an engineer.
 - **AC-2.6** Given the sandbox is provisioned, then it can be reset to seed data by an `admin`, at
   most once every 24 hours *(proposed)*, with a confirmation that states what will be lost.
 
-### US-3 — Prove the integration with machine-checked contract tests
+### US-3: Prove the integration with machine-checked contract tests
 
 As a partner developer, I want to know that my integration is correct before asking for production,
 so that the review is about my data handling, not my HTTP client.
@@ -203,7 +203,7 @@ Three checks, run by the platform against the partner's application:
   portal offers "ask onboarding" with the last request identifier pre-filled. The limit exists so
   the escalation path is offered, not to block retries.
 
-### US-4 — Request production access
+### US-4: Request production access
 
 As a partner technical lead, I want to submit one complete request, so that the review starts on
 the first attempt.
@@ -229,7 +229,7 @@ questionnaire (fixed set), and an explicit confirmation that the sandbox checks 
 - **AC-4.7** Given approval expires unused, then credentials are not created; approval is valid for
   30 days *(proposed)* and can be renewed by the same reviewer without a new security review.
 
-### US-5 — See the state of the integration at any time
+### US-5: See the state of the integration at any time
 
 As a partner technical lead, I want the current stage and the next action, so that I can report
 status without emailing anyone.
@@ -247,7 +247,7 @@ status without emailing anyone.
   and application status is shown per application, so a second environment does not reset the
   first.
 
-### US-6 — Rotate and revoke credentials safely
+### US-6: Rotate and revoke credentials safely
 
 As a partner developer, I want to replace a key without an outage, so that a rotation is routine.
 
@@ -264,7 +264,7 @@ As a partner developer, I want to replace a key without an outage, so that a rot
   replacement, and opens an incident record with the partner manager. No reviewer approval is
   needed to remove access.
 
-### US-7 — Manage environments
+### US-7: Manage environments
 
 - **AC-7.1** Given an organisation is `Approved`, then production and sandbox credentials are
   separate and cannot be used against the other environment; a production key used on sandbox
@@ -356,7 +356,7 @@ No baseline exists at the time of writing. Targets are proposals for the pilot.
 | M-5 | Decision time | Median business days from complete request to `Approved` | ≤ 5 | Request timestamps |
 | M-6 | Overdue decisions | Share of requests past the stated decision date without a transition | ≤ 10% | Request timestamps |
 | M-7 | Post-live configuration incidents | Production incidents in the first 30 days attributable to authentication or scope misconfiguration | Target 0; investigate every one | Incident records |
-| M-8 | Security findings per review | Findings raised, by severity | Track; no target — a falling number can mean a weaker review | Review records |
+| M-8 | Security findings per review | Findings raised, by severity | Track; no target. A falling number can mean a weaker review | Review records |
 
 **Counter-metrics.**
 
@@ -369,7 +369,7 @@ No baseline exists at the time of writing. Targets are proposals for the pilot.
 **Decision rule.** If M-1, M-2 and M-5 meet target with M-7 at zero, proceed to migration. If M-2
 fails while M-1 succeeds, the check design is the problem: developers get past registration and
 then stall, which points at documentation or at C-2 specifically. If M-6 fails, the review queue is
-understaffed and the product cannot fix it — the decision date becomes a commitment the
+understaffed and the product cannot fix it; the decision date becomes a commitment the
 organisation cannot keep.
 
 ---

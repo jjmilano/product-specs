@@ -18,7 +18,7 @@
 
 ### Current state
 
-Customers of the platform contract several services — connectivity, voice, security — across
+Customers of the platform contract several services (connectivity, voice, security) across
 several sites. The portal shows contract data, invoices and service status. It has no way to
 report a problem. Every incident therefore starts in a channel that was not designed to carry
 structured information:
@@ -47,7 +47,7 @@ for email-originated incidents, and no data on how often the same incident is re
 through two channels. The targets in section 8 are therefore targets, not improvements over a
 known number.
 
-<!-- TODO: José — before build, pull 90 days of incident volume by channel and the rework rate
+<!-- TODO: José, before build, pull 90 days of incident volume by channel and the rework rate
      (tickets that needed a follow-up question before triage). Without it, section 8 stays
      aspirational and the pilot cannot be evaluated. -->
 
@@ -84,7 +84,7 @@ Two things follow from this and constrain the design:
 Story numbering is stable. Criteria are numbered `AC-<story>.<n>` and each one is independently
 testable.
 
-### US-1 — Open a ticket from a contracted service
+### US-1: Open a ticket from a contracted service
 
 As a customer operations contact, I want to start a ticket from the service it concerns, so that
 the context is attached without me retyping it.
@@ -106,7 +106,7 @@ the context is attached without me retyping it.
   then creation is allowed and a neutral notice states that response times may be affected.
   Support is not withheld as a collection tool.
 
-### US-2 — Describe the incident in a form that produces a triageable ticket
+### US-2: Describe the incident in a form that produces a triageable ticket
 
 As a customer operations contact, I want the form to ask only what triage needs, so that I finish
 in minutes and the agent does not have to call me back.
@@ -130,7 +130,7 @@ attachments.
   affected services and sites, reported-at timestamp, channel `portal`, and the customer's locale.
   Fields the customer did not provide are empty, not guessed.
 
-### US-3 — Avoid creating a duplicate of an incident already reported
+### US-3: Avoid creating a duplicate of an incident already reported
 
 As a customer operations contact, I want to see whether this incident is already open, so that I
 add information to the existing ticket instead of opening a second one.
@@ -149,7 +149,7 @@ add information to the existing ticket instead of opening a second one.
   skipped silently and submission proceeds normally. A failed convenience check never blocks a
   report of an outage.
 
-### US-4 — Follow a ticket without asking a human
+### US-4: Follow a ticket without asking a human
 
 As a customer operations contact, I want to see status and history, so that I do not have to call
 to ask whether anyone is working on it.
@@ -196,7 +196,7 @@ stateDiagram-v2
   not visible in list, detail, search or export. Permission is enforced server-side, not by hiding
   UI.
 
-### US-5 — Recover when a submission result is unknown
+### US-5: Recover when a submission result is unknown
 
 As a customer operations contact, I want to know whether my report arrived, so that I do not open
 the same ticket three times during an outage.
@@ -219,7 +219,7 @@ the same ticket three times during an outage.
 - **AC-5.7** Given two browser tabs are submitting the same draft, then a second live submission is
   rejected with a message pointing at the ticket created by the first.
 
-### US-6 — Attach evidence
+### US-6: Attach evidence
 
 As a customer operations contact, I want to attach a screenshot or a log, so that the agent sees
 what I see.
@@ -239,7 +239,7 @@ what I see.
   visible to their company's portal users with access to the ticket, and that third-party personal
   data should be redacted.
 
-### US-7 — Hand a ticket to a colleague
+### US-7: Hand a ticket to a colleague
 
 As a customer operations contact going off shift, I want a colleague to follow the ticket, so that
 the incident does not wait for me.
@@ -301,7 +301,7 @@ Explicitly excluded from this release. Each one is a separate decision.
 | --- | --- | --- | --- |
 | **0. Internal dry run** | Support operations, product, engineering | 1 week | Every team member opens a ticket through the form and the resulting ticket is triageable without a follow-up question |
 | **1. Pilot** | 5 accounts: 2 small, 2 multi-site, 1 that works in a second language | 4 weeks | ≥ 60% of those accounts' incidents arrive through the portal *unprompted*; no increase in duplicate tickets; agents report equal or better information |
-| **2. General availability** | All accounts | — | Pilot exit criteria met and the support team confirms staffing assumptions |
+| **2. General availability** | All accounts | - | Pilot exit criteria met and the support team confirms staffing assumptions |
 | **3. Email channel review** | Product, support | After 8 weeks of GA | Decision on whether to keep, automate or retire the support email address |
 
 **Feature flag.** `portal.ticketing.enabled`, evaluated per account. Off by default; the Support
@@ -351,7 +351,7 @@ the pilot, and every metric has a stated source so it can be checked.
 
 **Decision rule.** If, at the end of the pilot, M-1 and M-3 are met and M-4 is within target, go to
 GA. If M-3 fails while M-1 succeeds, the form is wrong and gets one revision before GA. If M-1
-fails while M-3 succeeds, adoption is the problem — investigate communication and entry points
+fails while M-3 succeeds, adoption is the problem; investigate communication and entry points
 before adding features.
 
 ---

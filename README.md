@@ -17,7 +17,7 @@ samples of the parts that decide whether a feature ships well:
 - The **problem** is stated with its consequence, and the evidence gap is admitted.
 - **Users** are roles with a job to do, not a persona paragraph.
 - **Acceptance criteria** are in Given/When/Then and numbered, so a failing test can point at one.
-- **Edge cases** get as much attention as the happy path — especially uncertain outcomes, retries
+- **Edge cases** get as much attention as the happy path, especially uncertain outcomes, retries
   and partial failures, which are where B2B flows actually break.
 - **Out of scope** is explicit and defended, because scope creep is a decision, not an accident.
 - **Rollout** has stages, gates and a rollback.
@@ -68,7 +68,7 @@ something.
 
 They are readable as documents, but they are also usable as inputs: each acceptance criterion can
 become a test, each edge case a QA case, each metric an event in an analytics plan. If you are
-reviewing one, the useful questions are in the open-questions section — start there.
+reviewing one, the useful questions are in the open-questions section. Start there.
 
-<!-- TODO: José — add a LICENSE if these are meant to be reused, and a line saying whether
+<!-- TODO: José, add a LICENSE if these are meant to be reused, and a line saying whether
      corrections/issues are welcome. -->
